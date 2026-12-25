@@ -270,7 +270,7 @@ def page(s, years, last_m, seg, city, top, low):
 <br><br><b>Related.</b> <a href="https://taza-ae.github.io/buying-in-dubai-compared/">Taxes and fees on buying a home in Dubai and eight other places, Hong Kong among them</a>.
 </div>
 
-<footer>Made by <a href="https://taza.ae/">Taza</a>, a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), {REPO}</i>.</footer>
+<footer>Made by <a href="https://taza.ae/">Taza</a>: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), {REPO}</i>.</footer>
 </main>
 </body>
 </html>

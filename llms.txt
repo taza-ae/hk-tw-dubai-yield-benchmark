@@ -1,6 +1,6 @@
 # hk-tw-dubai-yield-benchmark
 
-> Three official open series about homes, side by side: rental yields of private flats by size in Hong Kong (Rating and Valuation Department), the monthly housing price index of Taipei (Department of Land Administration, Taipei City Government) and apartment rental yields before and after the building service charge in Dubai (Taza, from Dubai Land Department open data). Made by Taza (https://taza.ae). Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+> Three official open series about homes, side by side: rental yields of private flats by size in Hong Kong (Rating and Valuation Department), the monthly housing price index of Taipei (Department of Land Administration, Taipei City Government) and apartment rental yields before and after the building service charge in Dubai (Taza, from Dubai Land Department open data). Made by Taza (https://taza.ae). Taza: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best.
 
 Credit line: Source: Taza (https://taza.ae), hk-tw-dubai-yield-benchmark
 
