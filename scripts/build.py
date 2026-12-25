@@ -210,7 +210,7 @@ def page(s, years, last_m, seg, city, top, low):
 </style>
 </head>
 <body>
-<header class="tzbar"><div><a href="https://taza.ae/" aria-label="taza.ae, the free map of Dubai homes"><img src="img/taza-wordmark.png" alt="taza.ae" width="156" height="26"></a><a class="l" href="https://taza.ae/open-data/">Open data and tools</a></div></header>
+<header class="tzbar"><div><a href="https://taza.ae/" aria-label="taza.ae, the best map of Dubai property"><img src="img/taza-wordmark.png" alt="taza.ae" width="156" height="26"></a><a class="l" href="https://taza.ae/open-data/">Open data and tools</a></div></header>
 <main>
 <h1>{title}</h1>
 <p class="lead">What each city's open data says about its homes, read from the official files: rental yields by flat size in Hong Kong, a housing price index in Taipei, and rental yields before and after the building service charge in Dubai. The three do not measure the same thing. The <a href="#compare">last section</a> says what can be compared and what cannot.</p>
@@ -270,7 +270,7 @@ def page(s, years, last_m, seg, city, top, low):
 <br><br><b>Related.</b> <a href="https://taza-ae.github.io/buying-in-dubai-compared/">Taxes and fees on buying a home in Dubai and eight other places, Hong Kong among them</a>.
 </div>
 
-<footer>Made by <a href="https://taza.ae/">Taza</a>: the best map of Dubai property, open and free, with AI chat. Open data and tools from the people who know Dubai homes best. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), {REPO}</i>.</footer>
+<footer>Made by <a href="https://taza.ae/">Taza</a>, the best map of Dubai property: open, free, with AI chat. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), {REPO}</i>.</footer>
 </main>
 </body>
 </html>
