@@ -1,0 +1,8 @@
+scope,gross_yield_pct,net_yield_pct,service_charge_share_of_rent_pct,buildings,sales,rental_contracts,period
+all sizes,7.05,5.85,16.4,659,15327,59819,2025-12-01/2026-11-30
+studio,7.84,6.63,15.2,275,3947,18816,2025-12-01/2026-11-30
+1br,6.96,5.71,17.1,493,6862,27675,2025-12-01/2026-11-30
+2br,6.21,5.12,16.5,291,3797,11563,2025-12-01/2026-11-30
+3br,5.52,4.65,14.8,70,703,1715,2025-12-01/2026-11-30
+area with the highest net yield: Dubai Silicon Oasis,8.48,7.01,17.7,43,652,2165,2025-12-01/2026-11-30
+area with the lowest net yield: Palm Jumeirah,4.96,3.92,20.9,8,203,683,2025-12-01/2026-11-30

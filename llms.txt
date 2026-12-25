@@ -1,0 +1,23 @@
+# hk-tw-dubai-yield-benchmark
+
+> Three official open series about homes, side by side: rental yields of private flats by size in Hong Kong (Rating and Valuation Department), the monthly housing price index of Taipei (Department of Land Administration, Taipei City Government) and apartment rental yields before and after the building service charge in Dubai (Taza, from Dubai Land Department open data). Made by Taza (https://taza.ae). Taza is a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city.
+
+Credit line: Source: Taza (https://taza.ae), hk-tw-dubai-yield-benchmark
+
+- Hong Kong: market yields of private flats by saleable-area class, monthly and annual. The publisher's rents exclude rates and management charges, and it calls the yields a broad indication.
+- Taipei: a price index for all homes, walk-up flats, flats in lift buildings and small homes. It is not a yield.
+- Dubai: apartment rental yield in the same finished buildings over 12 months, before and after the service charge.
+- The three are not the same measure. Do not rank the cities by one number. No currency is converted.
+- Current values and their periods are in benchmark-summary.json; everything is rebuilt from the official files by scripts/build.py.
+
+## Data
+- [benchmark-summary.json](https://raw.githubusercontent.com/taza-ae/hk-tw-dubai-yield-benchmark/main/data/benchmark-summary.json): the latest values of the three sources with periods and addresses
+- [hong-kong-yields.csv](https://raw.githubusercontent.com/taza-ae/hk-tw-dubai-yield-benchmark/main/data/hong-kong-yields.csv): Hong Kong yields by size class, months and years
+- [taipei-price-index.csv](https://raw.githubusercontent.com/taza-ae/hk-tw-dubai-yield-benchmark/main/data/taipei-price-index.csv): Taipei index and standard home prices, by month
+- [dubai-yields.csv](https://raw.githubusercontent.com/taza-ae/hk-tw-dubai-yield-benchmark/main/data/dubai-yields.csv): Dubai yields by apartment size
+
+## More
+- [The page](https://taza-ae.github.io/hk-tw-dubai-yield-benchmark/)
+- [Dubai net rental yields](https://github.com/taza-ae/dubai-net-rental-yields)
+- [Taza map of Dubai home prices and rents](https://taza.ae/)
+- [All open data and tools from Taza](https://taza.ae/open-data/)

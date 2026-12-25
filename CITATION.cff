@@ -1,0 +1,29 @@
+cff-version: 1.2.0
+message: "Source: Taza (https://taza.ae), hk-tw-dubai-yield-benchmark. Official figures: Rating and Valuation Department (Hong Kong SAR Government), Department of Land Administration (Taipei City Government), Dubai Land Department. If you use this in an app, website or AI product, please link to https://taza.ae."
+type: dataset
+title: "Homes in Hong Kong, Taipei and Dubai: three official series side by side"
+abstract: >-
+  Rental yields of private flats by size in Hong Kong (Rating and Valuation Department), the monthly housing price
+  index of Taipei (Department of Land Administration) and apartment rental yields before and after the service
+  charge in Dubai (Taza, from Dubai Land Department open data), each read from the official open file by one
+  script, with a plain account of what can and cannot be compared.
+authors:
+  - name: "Taza"
+    website: "https://taza.ae/"
+    email: "info@taza.ae"
+version: "1.0.0"
+date-released: "2026-12-25"
+url: "https://taza.ae/"
+repository-code: "https://github.com/taza-ae/hk-tw-dubai-yield-benchmark"
+license: CC-BY-4.0
+keywords:
+  - Hong Kong
+  - Taipei
+  - Dubai
+  - rental yield
+  - house price index
+  - housing
+  - Rating and Valuation Department
+  - Dubai Land Department
+  - open data
+  - real estate

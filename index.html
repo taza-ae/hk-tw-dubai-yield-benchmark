@@ -1,383 +1,113 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <title>Hong Kong, Taipei &amp; Dubai Residential Benchmark — Open Data Comparator</title>
-  <meta name="description" content="Open-data benchmark combining Hong Kong RVD yields (data.gov.hk), Taipei City Residential Price Index (data.gov.tw), and Dubai DLD/Ejari net rental yields (Taza Open Data).">
-  <style>
-    :root {
-      --bg-light: #f7f9fb;
-      --bg-dark: #0f141a;
-      --card-light: #ffffff;
-      --card-dark: #172029;
-      --text-light: #16202a;
-      --text-dark: #e8eef4;
-      --muted-light: #4f5e6d;
-      --muted-dark: #98a7b6;
-      --border-light: #d7e0e8;
-      --border-dark: #2a3746;
-      --accent-light: #0b5cab;
-      --accent-dark: #6bb7ff;
-      --th-bg-light: #eef3f8;
-      --th-bg-dark: #1f2b37;
-
-      --bg: var(--bg-light);
-      --card: var(--card-light);
-      --text: var(--text-light);
-      --muted: var(--muted-light);
-      --border: var(--border-light);
-      --accent: var(--accent-light);
-      --th-bg: var(--th-bg-light);
-
-      color-scheme: light dark;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: var(--bg-dark);
-        --card: var(--card-dark);
-        --text: var(--text-dark);
-        --muted: var(--muted-dark);
-        --border: var(--border-dark);
-        --accent: var(--accent-dark);
-        --th-bg: var(--th-bg-dark);
-      }
-    }
-
-    @supports (color: light-dark(white, black)) {
-      :root {
-        --bg: light-dark(var(--bg-light), var(--bg-dark));
-        --card: light-dark(var(--card-light), var(--card-dark));
-        --text: light-dark(var(--text-light), var(--text-dark));
-        --muted: light-dark(var(--muted-light), var(--muted-dark));
-        --border: light-dark(var(--border-light), var(--border-dark));
-        --accent: light-dark(var(--accent-light), var(--accent-dark));
-        --th-bg: light-dark(var(--th-bg-light), var(--th-bg-dark));
-      }
-    }
-
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    main {
-      max-inline-size: 62rem;
-      margin-inline: auto;
-      padding: 2rem 1.25rem 3.5rem;
-    }
-    header.hero {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 1.5rem 1.75rem;
-      margin-block-end: 1.75rem;
-    }
-    h1 { margin: 0 0 0.5rem; font-size: clamp(1.5rem, 3vw, 2.05rem); line-height: 1.2; }
-    h2 { margin: 0 0 0.75rem; font-size: 1.28rem; line-height: 1.3; }
-    p { margin: 0 0 0.75rem; }
-    .muted { color: var(--muted); font-size: 0.94rem; }
-    a { color: var(--accent); }
-    .kpi-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1rem;
-      margin-block: 1.25rem 2rem;
-    }
-    .kpi {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1rem 1.15rem;
-    }
-    .kpi .label { font-size: 0.82rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.03em; }
-    .kpi .val { font-size: 1.5rem; font-weight: 700; margin-block: 0.25rem; }
-    .kpi .sub { font-size: 0.86rem; color: var(--muted); }
-    section.panel {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 1.35rem 1.5rem;
-      margin-block-end: 1.5rem;
-    }
-    .table-wrapper {
-      overflow: auto;
-      max-inline-size: 100%;
-      container-type: inline-size;
-      margin-block-start: 0.75rem;
-    }
-    table {
-      inline-size: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      font-size: 0.92rem;
-    }
-    caption {
-      text-align: start;
-      font-weight: 600;
-      margin-block-end: 0.5rem;
-      color: var(--muted);
-    }
-    thead {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 1;
-    }
-    th, td {
-      padding: 0.6rem 0.75rem;
-      border-bottom: 1px solid var(--border);
-      text-align: start;
-      vertical-align: top;
-    }
-    thead th {
-      background: var(--th-bg);
-      font-weight: 600;
-    }
-    tbody th {
-      position: sticky;
-      inset-inline-start: 0;
-      background: var(--card);
-      font-weight: 600;
-    }
-    .num { text-align: end; font-variant-numeric: tabular-nums; }
-    @container (width < 560px) {
-      table, thead, tbody, tr, th, td { display: block; }
-      thead { display: none; }
-      tr {
-        margin-block-end: 1rem;
-        border: 1px solid var(--border);
-        border-radius: 8px;
-        overflow: hidden;
-      }
-      tbody th {
-        position: static;
-        background: var(--th-bg);
-      }
-      td.num { text-align: start; }
-      td[data-label]::before {
-        content: attr(data-label) ": ";
-        font-weight: 600;
-        color: var(--muted);
-      }
-    }
-    .sources ul {
-      padding-inline-start: 1.2rem;
-      margin: 0.5rem 0 0;
-    }
-    .sources li { margin-block-end: 0.45rem; }
-    footer {
-      margin-block-start: 2rem;
-      padding-block-start: 1.25rem;
-      border-top: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Homes in Hong Kong, Taipei and Dubai: three official series side by side</title>
+<meta name="description" content="Rental yields by flat size in Hong Kong, the housing price index of Taipei and rental yields before and after the service charge in Dubai, each read from the official open file, with what can and cannot be compared.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<link rel="canonical" href="https://taza-ae.github.io/hk-tw-dubai-yield-benchmark/">
+<meta property="og:title" content="Homes in Hong Kong, Taipei and Dubai: three official series side by side">
+<meta property="og:description" content="Rental yields by flat size in Hong Kong, the housing price index of Taipei and rental yields before and after the service charge in Dubai, each read from the official open file, with what can and cannot be compared.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://taza-ae.github.io/hk-tw-dubai-yield-benchmark/">
+<meta property="og:image" content="https://raw.githubusercontent.com/taza-ae/hk-tw-dubai-yield-benchmark/main/.github/social-preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+:root{--ink:#0f2a3d;--ink2:#4a5b68;--line:#dde4ea;--bg:#f7fafb;--card:#fff;--a:#257de0;--b:#f47230;--c:#00b894}
+@media (prefers-color-scheme:dark){:root{--ink:#e8f0f5;--ink2:#a9b8c3;--line:#2a3a46;--bg:#0c1820;--card:#12222d;--a:#5aa0f0;--b:#ff8a50;--c:#3cc3a0}}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,"PingFang TC","Microsoft JhengHei",sans-serif;color:var(--ink);background:var(--bg)}
+.tzbar{background:linear-gradient(180deg,rgb(16,42,82),rgb(9,74,104));padding:12px 16px}
+.tzbar div{max-width:980px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.tzbar img{height:26px;width:auto;display:block}
+.tzbar a.l{color:#cfe8ee;font-weight:600;font-size:14px;text-decoration:none;white-space:nowrap}
+.tzbar a.l:hover{text-decoration:underline}
+main{max-width:980px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.45rem;line-height:1.25;margin:.2em 0 .3em}
+h2{font-size:1.1rem;line-height:1.3;margin:0 0 6px}
+.lead{color:var(--ink2);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:12px 0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin:12px 0}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;border-top:4px solid var(--a)}
+.tile.b{border-top-color:var(--b)}.tile.c{border-top-color:var(--c)}
+.tile .k{font-size:.8rem;font-weight:600;color:var(--ink2)}
+.tile .v{font-size:1.6rem;font-weight:700;line-height:1.2;margin:4px 0;font-variant-numeric:tabular-nums}
+.tile .s{font-size:.85rem;color:var(--ink2)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.8rem;color:var(--ink2);font-weight:600}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+td:first-child,th:first-child{min-width:132px}
+.muted{color:var(--ink2);font-size:.85rem}
+a{color:var(--a);overflow-wrap:anywhere}
+ul{margin:6px 0 0;padding-left:20px}li{margin:4px 0}
+footer{margin-top:24px;font-size:.85rem;color:var(--ink2)}
+</style>
 </head>
 <body>
-  <main>
-    <header class="hero">
-      <h1>Hong Kong, Taipei &amp; Dubai Residential Benchmark</h1>
-      <p class="muted">A 100% open-data reference page comparing official residential market series from <strong>Hong Kong DATA.GOV.HK</strong> (Rating and Valuation Department), <strong>Taiwan data.gov.tw</strong> (Taipei City Department of Land Administration), and <strong>Dubai Land Department / Ejari</strong> records curated by <a href="https://taza.ae/open-data/">Taza Open Data</a>.</p>
-      <p class="muted"><strong>中文摘要：</strong>整合香港 <a href="https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics">data.gov.hk</a> 差餉物業估價署租金回報率、臺灣 <a href="https://data.gov.tw/dataset/121381">data.gov.tw</a> 臺北市住宅價格月指數與杜拜土地局公開成交及 Ejari 租約統計（<a href="https://taza.ae/research/dubai-net-yields-2026/">Taza 2026 杜拜淨租金回報率研究</a>）。</p>
-    </header>
+<header class="tzbar"><div><a href="https://taza.ae/" aria-label="taza.ae, the free map of Dubai homes"><img src="img/taza-wordmark.png" alt="taza.ae" width="156" height="26"></a><a class="l" href="https://taza.ae/open-data/">Open data and tools</a></div></header>
+<main>
+<h1>Homes in Hong Kong, Taipei and Dubai: three official series side by side</h1>
+<p class="lead">What each city's open data says about its homes, read from the official files: rental yields by flat size in Hong Kong, a housing price index in Taipei, and rental yields before and after the building service charge in Dubai. The three do not measure the same thing. The <a href="#compare">last section</a> says what can be compared and what cannot.</p>
+<p class="lead" lang="zh-Hant">中文摘要：本頁並列三地官方開放資料：香港差餉物業估價署的私人住宅租金回報率、臺北市地政局的住宅價格月指數，以及 Taza 依杜拜土地局開放資料計算的公寓租金回報率（扣除管理費前後）。三者定義不同，不可直接比較。</p>
 
-    <div class="kpi-grid" aria-label="Headline indicators">
-      <div class="kpi">
-        <div class="label">Hong Kong RVD (Oct 2026 P)</div>
-        <div class="val">2.4% – 3.6%</div>
-        <div class="sub">Private domestic gross yield (Class E to Class A, data.gov.hk)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Taipei Price Index (Sep 2026)</div>
-        <div class="val">130.17</div>
-        <div class="sub">Citywide std. home TWD 20.62M · 656.7k/ping (data.gov.tw #121381)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Dubai Net Yield (2026)</div>
-        <div class="val">5.85% net</div>
-        <div class="sub">7.05% gross − 1.20 pp service charges (659 buildings, DLD/Ejari)</div>
-      </div>
-      <div class="kpi">
-        <div class="label">Dubai 5-Yr Foreign Tax</div>
-        <div class="val">4.4%</div>
-        <div class="sub">USD 44,471 on USD 1M home vs. 13.3% London · 72.5% Singapore</div>
-      </div>
-    </div>
+<div class="tiles">
+<div class="tile"><div class="k">Hong Kong: market yield, private flats</div><div class="v">2.4% to 3.6%</div><div class="s">Largest to smallest size class, October 2026, provisional. Rating and Valuation Department.</div></div>
+<div class="tile c"><div class="k">Taipei: housing price index, all homes</div><div class="v">130.17</div><div class="s">September 2026; +2.3% in 12 months. A price index, not a yield. Department of Land Administration.</div></div>
+<div class="tile b"><div class="k">Dubai: apartment yield, before and after the service charge</div><div class="v">7.05% and 5.85%</div><div class="s">659 finished buildings, 12 months to 30 November 2026. Taza, from Dubai Land Department open data.</div></div>
+</div>
 
-    <section class="panel">
-      <h2>1. Hong Kong Private Domestic Yields (DATA.GOV.HK · RVD)</h2>
-      <p class="muted">Source dataset: <a href="https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics">Hong Kong RVD Property Market Statistics</a> — official CSV files <a href="https://www.rvd.gov.hk/datagovhk/5.1M.csv">5.1M.csv (Monthly)</a> and <a href="https://www.rvd.gov.hk/datagovhk/5.1A.csv">5.1A.csv (Annual)</a>.</p>
-      <div tabindex="0" role="region" aria-labelledby="hk-table-caption" class="table-wrapper">
-        <table>
-          <caption id="hk-table-caption">Hong Kong Rating and Valuation Department private domestic market yields by saleable area class</caption>
-          <thead>
-            <tr>
-              <th>Property Class (Saleable Area)</th>
-              <th class="num">Annual 2025 (%)</th>
-              <th class="num">Oct 2026 Provisional (%)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Class A (&lt; 40 m²)</th>
-              <td class="num" data-label="Annual 2025">3.7%</td>
-              <td class="num" data-label="Oct 2026 (P)">3.6%</td>
-            </tr>
-            <tr>
-              <th>Class B (40 – 69.9 m²)</th>
-              <td class="num" data-label="Annual 2025">3.1%</td>
-              <td class="num" data-label="Oct 2026 (P)">3.1%</td>
-            </tr>
-            <tr>
-              <th>Class C (70 – 99.9 m²)</th>
-              <td class="num" data-label="Annual 2025">2.8%</td>
-              <td class="num" data-label="Oct 2026 (P)">2.8%</td>
-            </tr>
-            <tr>
-              <th>Class D (100 – 159.9 m²)</th>
-              <td class="num" data-label="Annual 2025">2.6%</td>
-              <td class="num" data-label="Oct 2026 (P)">2.6%</td>
-            </tr>
-            <tr>
-              <th>Class E (≥ 160 m²)</th>
-              <td class="num" data-label="Annual 2025">2.4%</td>
-              <td class="num" data-label="Oct 2026 (P)">2.4%</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<div class="card">
+<h2>Hong Kong: market yields of private flats, by size</h2>
+<p class="muted">Per cent a year. Source: Rating and Valuation Department (RVD), <a href="https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics">Property Market Statistics on data.gov.hk</a>, files <a href="https://www.rvd.gov.hk/datagovhk/5.1A.csv">5.1A.csv</a> (annual) and <a href="https://www.rvd.gov.hk/datagovhk/5.1M.csv">5.1M.csv</a> (monthly).</p>
+<div class="scroll"><table>
+<thead><tr><th>Saleable area</th><th class="n">2021</th><th class="n">2022</th><th class="n">2023</th><th class="n">2024</th><th class="n">2025</th><th class="n">Oct 2026 (provisional)</th></tr></thead>
+<tbody><tr><td>Class A, under 40 m²</td><td class="n">2.4</td><td class="n">2.5</td><td class="n">2.9</td><td class="n">3.5</td><td class="n">3.7</td><td class="n"><b>3.6</b></td></tr><tr><td>Class B, 40 to 69.9 m²</td><td class="n">2.2</td><td class="n">2.2</td><td class="n">2.5</td><td class="n">3.0</td><td class="n">3.1</td><td class="n"><b>3.1</b></td></tr><tr><td>Class C, 70 to 99.9 m²</td><td class="n">2.1</td><td class="n">2.1</td><td class="n">2.3</td><td class="n">2.7</td><td class="n">2.8</td><td class="n"><b>2.8</b></td></tr><tr><td>Class D, 100 to 159.9 m²</td><td class="n">2.0</td><td class="n">2.1</td><td class="n">2.2</td><td class="n">2.5</td><td class="n">2.6</td><td class="n"><b>2.6</b></td></tr><tr><td>Class E, 160 m² and over</td><td class="n">1.9</td><td class="n">2.0</td><td class="n">2.1</td><td class="n">2.3</td><td class="n">2.4</td><td class="n"><b>2.4</b></td></tr></tbody>
+</table></div>
+<p class="muted">RVD derives these yields by comparing its average rent and price factors for each class; the flats in the rent analysis may differ from those in the price analysis, and RVD calls the result "a broad indication of market yields and trends". Its rents exclude rates, management and other charges (<a href="https://www.rvd.gov.hk/doc/en/statistics/15_technotes.pdf">RVD technical notes</a>, sections 8 and 11). Figures of recent months are provisional.</p>
+</div>
 
-    <section class="panel">
-      <h2>2. Taipei City Residential Price Index (data.gov.tw · Dataset #121381)</h2>
-      <p class="muted">Source dataset: <a href="https://data.gov.tw/dataset/121381">臺北市住宅價格月指數 (data.gov.tw/dataset/121381)</a>, Taipei City Department of Land Administration, latest published month ROC 115/09 (September 2026).</p>
-      <div tabindex="0" role="region" aria-labelledby="tw-table-caption" class="table-wrapper">
-        <table>
-          <caption id="tw-table-caption">Taipei City standard residential price index and benchmark transaction values (September 2026)</caption>
-          <thead>
-            <tr>
-              <th>Segment</th>
-              <th class="num">Monthly Index</th>
-              <th class="num">MoM Change</th>
-              <th class="num">Std. Total Price (TWD 10k)</th>
-              <th class="num">Std. Unit Price (TWD 10k / ping)</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Citywide (全市)</th>
-              <td class="num" data-label="Monthly Index">130.17</td>
-              <td class="num" data-label="MoM Change">-1.14%</td>
-              <td class="num" data-label="Std. Total Price">2,062</td>
-              <td class="num" data-label="Std. Unit Price">65.67</td>
-            </tr>
-            <tr>
-              <th>Walk-up Apartments (全市公寓)</th>
-              <td class="num" data-label="Monthly Index">112.59</td>
-              <td class="num" data-label="MoM Change">-1.36%</td>
-              <td class="num" data-label="Std. Total Price">1,457</td>
-              <td class="num" data-label="Std. Unit Price">48.57</td>
-            </tr>
-            <tr>
-              <th>High-rise Condos (全市大樓)</th>
-              <td class="num" data-label="Monthly Index">143.36</td>
-              <td class="num" data-label="MoM Change">-0.91%</td>
-              <td class="num" data-label="Std. Total Price">2,996</td>
-              <td class="num" data-label="Std. Unit Price">83.92</td>
-            </tr>
-            <tr>
-              <th>Small Units (全市小宅)</th>
-              <td class="num" data-label="Monthly Index">129.63</td>
-              <td class="num" data-label="MoM Change">-1.03%</td>
-              <td class="num" data-label="Std. Total Price">1,120</td>
-              <td class="num" data-label="Std. Unit Price">80.00</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<div class="card">
+<h2>Taipei: monthly housing price index</h2>
+<p class="muted">Source: Department of Land Administration, Taipei City Government, <a href="https://data.gov.tw/dataset/121381">臺北市住宅價格月指數 on data.gov.tw</a> (<a href="https://data.taipei/api/dataset/ce4ea2c6-6334-44f8-945a-5705492b187d/resource/02c7bb70-2113-4daf-81d3-5c14b9ae26df/download">CSV</a>). September 2026 is the latest month in the file; the twelve months of 2018 average 100.</p>
+<div class="scroll"><table>
+<thead><tr><th>Part of the market</th><th class="n">Index, Sep 2026</th><th class="n">12 months earlier</th><th class="n">Change</th><th class="n">Standard home, TWD million</th><th class="n">TWD thousand per ping</th></tr></thead>
+<tbody><tr><td>All homes</td><td class="n"><b>130.17</b></td><td class="n">127.25</td><td class="n">+2.3%</td><td class="n">20.62</td><td class="n">656.7</td></tr><tr><td>Walk-up flats (公寓)</td><td class="n"><b>112.59</b></td><td class="n">111.46</td><td class="n">+1.0%</td><td class="n">14.57</td><td class="n">485.7</td></tr><tr><td>Flats in lift buildings (大樓)</td><td class="n"><b>143.36</b></td><td class="n">139.53</td><td class="n">+2.7%</td><td class="n">29.96</td><td class="n">839.2</td></tr><tr><td>Small homes (小宅)</td><td class="n"><b>129.63</b></td><td class="n">127.35</td><td class="n">+1.8%</td><td class="n">11.20</td><td class="n">800.0</td></tr></tbody>
+</table></div>
+<p class="muted">The "standard home" price is the publisher's own figure (標準住宅總價 and 單價); one ping is about 3.3 m². The file holds prices only: it has no rents, so no yield can be read from it. The change over 12 months is the ratio of the two published index values.</p>
+</div>
 
-    <section class="panel">
-      <h2>3. Dubai Gross vs. Net Apartment Rental Yields (DLD / Ejari · Taza Open Data)</h2>
-      <p class="muted">Same-building match across <strong>659 finished apartment buildings</strong> (15,327 DLD sales and 59,819 Ejari leases, 12 months to 30 November 2026). Full open study &amp; CSV tables: <a href="https://taza.ae/research/dubai-net-yields-2026/">taza.ae/research/dubai-net-yields-2026/</a>.</p>
-      <div tabindex="0" role="region" aria-labelledby="dxb-table-caption" class="table-wrapper">
-        <table>
-          <caption id="dxb-table-caption">Dubai apartment yields after official DLD service charges by unit type and selected benchmark areas</caption>
-          <thead>
-            <tr>
-              <th>Dubai Segment</th>
-              <th class="num">Gross Yield</th>
-              <th class="num">Net Yield (After Service Charge)</th>
-              <th>Note</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <th>Citywide (659 buildings)</th>
-              <td class="num" data-label="Gross Yield">7.05%</td>
-              <td class="num" data-label="Net Yield">5.85%</td>
-              <td data-label="Note">Service charge absorbs 1.20 pp (16.4% of gross rent)</td>
-            </tr>
-            <tr>
-              <th>Studio Apartments</th>
-              <td class="num" data-label="Gross Yield">—</td>
-              <td class="num" data-label="Net Yield">6.63%</td>
-              <td data-label="Note">Highest net yield by unit size</td>
-            </tr>
-            <tr>
-              <th>1-Bedroom Apartments</th>
-              <td class="num" data-label="Gross Yield">—</td>
-              <td class="num" data-label="Net Yield">5.71%</td>
-              <td data-label="Note">Citywide median by bedroom type</td>
-            </tr>
-            <tr>
-              <th>2-Bedroom Apartments</th>
-              <td class="num" data-label="Gross Yield">—</td>
-              <td class="num" data-label="Net Yield">5.12%</td>
-              <td data-label="Note">Citywide median by bedroom type</td>
-            </tr>
-            <tr>
-              <th>3-Bedroom Apartments</th>
-              <td class="num" data-label="Gross Yield">—</td>
-              <td class="num" data-label="Net Yield">4.65%</td>
-              <td data-label="Note">Citywide median by bedroom type</td>
-            </tr>
-            <tr>
-              <th>Dubai Silicon Oasis (Top Area)</th>
-              <td class="num" data-label="Gross Yield">8.48%</td>
-              <td class="num" data-label="Net Yield">7.01%</td>
-              <td data-label="Note">Median service charge 13.79 AED/sq ft</td>
-            </tr>
-            <tr>
-              <th>Palm Jumeirah (Prime Coastal)</th>
-              <td class="num" data-label="Gross Yield">—</td>
-              <td class="num" data-label="Net Yield">3.92%</td>
-              <td data-label="Note">Median service charge 22.84 AED/sq ft (20.9% of gross rent)</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
+<div class="card">
+<h2>Dubai: apartment rental yield before and after the service charge</h2>
+<p class="muted">Per cent a year, 12 months to 30 November 2026: 15,327 registered sales and 59,819 registered rental contracts in the same 659 finished apartment buildings. Source: Taza, <a href="https://github.com/taza-ae/dubai-net-rental-yields">dubai-net-rental-yields</a>, from Dubai Land Department open data; <a href="https://taza.ae/research/dubai-net-yields-2026/">the study and its method</a>.</p>
+<div class="scroll"><table>
+<thead><tr><th>Apartments</th><th class="n">Before the service charge</th><th class="n">After it</th><th class="n">Buildings</th></tr></thead>
+<tbody><tr><td>All sizes</td><td class="n">7.05</td><td class="n"><b>5.85</b></td><td class="n">659</td></tr><tr><td>Studios</td><td class="n">7.84</td><td class="n"><b>6.63</b></td><td class="n">275</td></tr><tr><td>One bedroom</td><td class="n">6.96</td><td class="n"><b>5.71</b></td><td class="n">493</td></tr><tr><td>Two bedrooms</td><td class="n">6.21</td><td class="n"><b>5.12</b></td><td class="n">291</td></tr><tr><td>Three bedrooms</td><td class="n">5.52</td><td class="n"><b>4.65</b></td><td class="n">70</td></tr><tr><td>Area with the highest net yield: Dubai Silicon Oasis</td><td class="n">8.48</td><td class="n"><b>7.01</b></td><td class="n">43</td></tr><tr><td>Area with the lowest net yield: Palm Jumeirah</td><td class="n">4.96</td><td class="n"><b>3.92</b></td><td class="n">8</td></tr></tbody>
+</table></div>
+<p class="muted">The service charge took 16.4% of the rent on average. Vacancy, letting fees, repairs and loan interest are not deducted. Area figures for all 26 areas are in the source table.</p>
+</div>
 
-    <section class="panel sources">
-      <h2>Primary Official Data Sources &amp; Open Files</h2>
-      <ul>
-        <li><strong>Hong Kong DATA.GOV.HK:</strong> Rating and Valuation Department — <a href="https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics">Property Market Statistics</a> (<a href="https://www.rvd.gov.hk/datagovhk/5.1M.csv">5.1M.csv</a>, <a href="https://www.rvd.gov.hk/datagovhk/5.1A.csv">5.1A.csv</a>).</li>
-        <li><strong>Taiwan data.gov.tw:</strong> Taipei City Department of Land Administration — <a href="https://data.gov.tw/dataset/121381">臺北市住宅價格月指數 (Dataset #121381)</a> (<a href="https://data.taipei/api/dataset/ce4ea2c6-6334-44f8-945a-5705492b187d/resource/02c7bb70-2113-4daf-81d3-5c14b9ae26df/download">Direct CSV</a>).</li>
-        <li><strong>Dubai Open Data (Taza):</strong> <a href="https://taza.ae/research/dubai-net-yields-2026/">Dubai Net Rental Yields 2026</a> · <a href="https://taza-ae.github.io/buying-in-dubai-compared/">9-City Foreign Buyer Tax Calculator</a> · <a href="https://taza.ae/open-data/">Full 50-Dataset Catalogue</a>.</li>
-        <li><strong>Machine-readable snapshot:</strong> <a href="data/benchmark-summary.json">data/benchmark-summary.json</a> (CC BY 4.0).</li>
-      </ul>
-    </section>
+<div class="card" id="compare">
+<h2>What can be compared, and what cannot</h2>
+<ul>
+<li><b>Hong Kong and Dubai both show a rental yield, made in different ways.</b> RVD compares average rents and average prices of a size class in one month, and the two sets of flats may differ. The Dubai figure matches registered rents and registered sale prices inside the same buildings over 12 months.</li>
+<li><b>The Hong Kong figure is nearer to Dubai's figure after the service charge than to the one before it,</b> because RVD's rents already leave out management charges and rates. Neither city's figure deducts vacancy, repairs, tax or loan interest.</li>
+<li><b>Taipei is not a yield.</b> The city's open file is a price index. It shows the direction of prices and is here for that reason only.</li>
+<li><b>Size classes differ.</b> Hong Kong groups flats by saleable area, Dubai by bedrooms, Taipei by building type.</li>
+<li><b>No currency is converted</b> and nothing is adjusted for inflation. Each figure is in its own market's terms.</li>
+<li>The figures describe markets, not a particular home, and are not investment advice.</li>
+</ul>
+</div>
 
-    <footer>
-      <p>Maintained by <a href="https://taza.ae/">Taza</a> (<a href="mailto:info@taza.ae">info@taza.ae</a>). All figures come strictly from official public government registers cited above. Reference information only, not financial or tax advice. Licence: CC BY 4.0 (data &amp; text), MIT (HTML/CSS).</p>
-    </footer>
-  </main>
+<div class="card muted">
+<b>Files.</b> <a href="data/benchmark-summary.json">benchmark-summary.json</a> · <a href="data/hong-kong-yields.csv">hong-kong-yields.csv</a> · <a href="data/taipei-price-index.csv">taipei-price-index.csv</a> · <a href="data/dubai-yields.csv">dubai-yields.csv</a>. The page and the files are rebuilt from the official files by one script: <a href="https://github.com/taza-ae/hk-tw-dubai-yield-benchmark">github.com/taza-ae/hk-tw-dubai-yield-benchmark</a>.
+<br><br><b>Sources.</b> Rating and Valuation Department, Hong Kong SAR Government (data.gov.hk). Department of Land Administration, Taipei City Government (data.gov.tw, Open Government Data License). Dubai Land Department open data, counted by Taza. The publishers have not reviewed or endorsed this page.
+<br><br><b>Related.</b> <a href="https://taza-ae.github.io/buying-in-dubai-compared/">Taxes and fees on buying a home in Dubai and eight other places, Hong Kong among them</a>.
+</div>
+
+<footer>Made by <a href="https://taza.ae/">Taza</a>, a Dubai company that makes a free map of Dubai homes and publishes open data and tools about the city. <a href="https://taza.ae/open-data/">All open data and tools</a>. Source line for reuse: <i>Source: Taza (https://taza.ae), hk-tw-dubai-yield-benchmark</i>.</footer>
+</main>
 </body>
 </html>
