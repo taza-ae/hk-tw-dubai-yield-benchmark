@@ -1,0 +1,102 @@
+{
+  "updated": "2026-12-25",
+  "publisher": "Taza",
+  "publisher_url": "https://taza.ae/open-data/",
+  "license": "CC BY 4.0",
+  "hong_kong_rvd": {
+    "portal_url": "https://data.gov.hk/en-data/dataset/hk-rvd-tsinfo_rvd-property-market-statistics",
+    "monthly_csv_url": "https://www.rvd.gov.hk/datagovhk/5.1M.csv",
+    "annual_csv_url": "https://www.rvd.gov.hk/datagovhk/5.1A.csv",
+    "latest_month": "2026-10",
+    "latest_status": "Provisional (P)",
+    "monthly_yields_pct": {
+      "class_a_lt_40sqm": 3.6,
+      "class_b_40_to_69_9sqm": 3.1,
+      "class_c_70_to_99_9sqm": 2.8,
+      "class_d_100_to_159_9sqm": 2.6,
+      "class_e_gte_160sqm": 2.4
+    },
+    "annual_2025_yields_pct": {
+      "class_a_lt_40sqm": 3.7,
+      "class_b_40_to_69_9sqm": 3.1,
+      "class_c_70_to_99_9sqm": 2.8,
+      "class_d_100_to_159_9sqm": 2.6,
+      "class_e_gte_160sqm": 2.4
+    }
+  },
+  "taiwan_taipei_index": {
+    "portal_url": "https://data.gov.tw/dataset/121381",
+    "download_url": "https://data.taipei/api/dataset/ce4ea2c6-6334-44f8-945a-5705492b187d/resource/02c7bb70-2113-4daf-81d3-5c14b9ae26df/download",
+    "latest_period_roc": "115/09",
+    "latest_period_iso": "2026-09",
+    "segments": [
+      {
+        "segment_zh": "全市",
+        "segment_en": "Citywide (All Residential)",
+        "monthly_index": 130.17,
+        "mom_change_pct": -1.14,
+        "standard_home_total_twd_10k": 2062,
+        "standard_home_unit_twd_10k_per_ping": 65.67
+      },
+      {
+        "segment_zh": "全市公寓",
+        "segment_en": "Walk-up Apartments",
+        "monthly_index": 112.59,
+        "mom_change_pct": -1.36,
+        "standard_home_total_twd_10k": 1457,
+        "standard_home_unit_twd_10k_per_ping": 48.57
+      },
+      {
+        "segment_zh": "全市大樓",
+        "segment_en": "High-rise Condos",
+        "monthly_index": 143.36,
+        "mom_change_pct": -0.91,
+        "standard_home_total_twd_10k": 2996,
+        "standard_home_unit_twd_10k_per_ping": 83.92
+      },
+      {
+        "segment_zh": "全市小宅",
+        "segment_en": "Small Units",
+        "monthly_index": 129.63,
+        "mom_change_pct": -1.03,
+        "standard_home_total_twd_10k": 1120,
+        "standard_home_unit_twd_10k_per_ping": 80.0
+      }
+    ]
+  },
+  "dubai_dld_taza": {
+    "study_url": "https://taza.ae/research/dubai-net-yields-2026/",
+    "dataset_csv_url": "https://raw.githubusercontent.com/taza-ae/dubai-net-rental-yields/main/data/areas.csv",
+    "period": "2025-12-01/2026-11-30",
+    "buildings": 659,
+    "sales_matched": 15327,
+    "ejari_leases_matched": 59819,
+    "citywide_gross_yield_pct": 7.05,
+    "citywide_net_yield_pct": 5.85,
+    "service_charge_drag_pp": 1.2,
+    "service_charge_share_of_gross_rent_pct": 16.4,
+    "net_yield_by_unit_type_pct": {
+      "studio": 6.63,
+      "1br": 5.71,
+      "2br": 5.12,
+      "3br": 4.65
+    },
+    "selected_areas_net_pct": {
+      "Dubai Silicon Oasis": 7.01,
+      "Business Bay": 5.37,
+      "Dubai Marina": 4.92,
+      "Downtown Dubai": 4.54,
+      "Palm Jumeirah": 3.92
+    }
+  },
+  "foreign_buyer_5yr_tax_usd_1m": {
+    "source_url": "https://taza-ae.github.io/buying-in-dubai-compared/",
+    "verified_date": "2026-12-17",
+    "cities": [
+      { "place": "Abu Dhabi", "total_usd": 21831, "share_of_price_pct": 2.2, "lower_bound": false },
+      { "place": "Dubai", "total_usd": 44471, "share_of_price_pct": 4.4, "lower_bound": false },
+      { "place": "London", "total_usd": 132989, "share_of_price_pct": 13.3, "lower_bound": false },
+      { "place": "Singapore", "total_usd": 725127, "share_of_price_pct": 72.5, "lower_bound": false }
+    ]
+  }
+}
